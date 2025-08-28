@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        a { color: red; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .add-btn { margin: 10px 0; display: inline-block; padding: 6px 12px; background: green; color: white; text-decoration: none; border-radius: 4px; }
+        .edit-btn { color: blue; }
+    </style>
+</head>
+<body>
+    <h1>Student Management System</h1>
+    <a class="add-btn" href="/add">Add New Student</a>
+
+    <form method="POST" style="margin:10px 0;">
+        <input type="text" name="search" placeholder="Search by name, email, grade" value="{{ search_query }}">
+        <button type="submit">Search</button>
+        {% if search_query %}
+            <a href="/">Reset</a>
+        {% endif %}
+    </form>
+
+    <table>
+        <tr>
+            <th>ID</th><th>Name</th><th>Age</th><th>Email</th>
+            <th>Grade</th><th>Phone</th><th>Address</th><th>Action</th>
+        </tr>
+        {% for student in students %}
+        <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.age }}</td>
+            <td>{{ student.email }}</td>
+            <td>{{ student.grade }}</td>
+            <td>{{ student.phone }}</td>
+            <td>{{ student.address }}</td>
+            <td>
+                <a class="edit-btn" href="/edit/{{ student.id }}">Edit</a> |
+                <a href="/delete/{{ student.id }}" onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
+
+
